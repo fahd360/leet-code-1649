@@ -1,4 +1,4 @@
-﻿    public class Tree
+    public class Tree
     {
         private int[] _tree;
         private int _n = 0;
@@ -69,23 +69,21 @@
         }
     }
 
-    public class Program
-    {
-        public static int Main()
-        {
-            int[] arr = {1,5,6,2};
-            int max = arr.Max();
+public class Solution {
+    public int CreateSortedArray(int[] instructions) {
+        int max = instructions.Max();
             Tree tree = new Tree(max);
             int cost = 0;
             int mod = 1000000007;
-            foreach (var val in arr)
+            foreach (var val in instructions)
             {
                 int l = tree.FindLeaft(val);
                 int r = tree.FindRghite(val);
-
-                cost += Math.Min(l, r);
+                cost = (cost + Math.Min(l, r)) % mod;
                 tree.Update(val);
+
             }
-            return cost;
-        }
+            return (int)cost;
+        
     }
+}
